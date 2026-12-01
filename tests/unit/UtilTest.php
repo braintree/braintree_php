@@ -514,10 +514,15 @@ class UtilTest extends Setup
     {
         return [
             'null' => [null],
-            'integer' => [12345],
+            'float' => [1.5],
+            'float with integral value' => [12345.0],
+            'negative float' => [-1.5],
             'array' => [['id']],
             'object' => [new stdClass()],
-            'boolean' => [true],
+            'boolean true' => [true],
+            'boolean false' => [false],
+            'numeric string with dot' => ['12.5'],
+            'integer-like string with traversal' => ['12345/..'],
             'empty string' => [''],
             'whitespace only' => ['   '],
             'double dot' => ['..'],
@@ -549,6 +554,11 @@ class UtilTest extends Setup
             'hyphenated id' => ['a-customer-id'],
             'alphanumeric' => ['abc123XYZ'],
             'graphql-style id' => ['ZGlzcHV0ZV9pZA'],
+            'integer' => [12345],
+            'single digit integer' => [7],
+            'zero' => [0],
+            'negative integer' => [-7],
+            'max integer' => [PHP_INT_MAX],
         ];
     }
 }

@@ -243,6 +243,10 @@ class DisputeGateway
 
     private static function _idForMessage($id)
     {
+        if (is_int($id)) {
+            return (string) $id;
+        }
+
         return is_string($id) ? $id : '';
     }
 

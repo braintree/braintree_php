@@ -470,6 +470,13 @@ class Util
      */
     public static function isInvalidPathSegment($value)
     {
+        // Integer ids (e.g. from a merchant's own database) are accepted. They
+        // are stringified first, so they must still satisfy the allowlist
+        // below. Integers can never contain "/", "." or "%".
+        if (is_int($value)) {
+            $value = (string) $value;
+        }
+
         return !is_string($value)
             || preg_match('/^[A-Za-z0-9_-]+$/', $value) !== 1;
     }
